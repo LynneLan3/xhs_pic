@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XHS Card Generator · MiniMax</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>小红书卡片自动生成器</h1>
+        <p>手动选择模板风格，输入人设和主题，批量生成卡片与 Python 出图脚本（纯前端 + 本地存储）</p>
+      </header>
+
+      <section class="panel form-panel">
+        <div class="grid-2">
+          <label>
+            MiniMax API Key
+            <input id="apiKey" type="password" placeholder="请输入 api key（仅保存在本地浏览器）" />
+          </label>
+          <label>
+            文本模型
+            <input id="textModel" type="text" value="MiniMax-Text-01" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            批量张数（3-6）
+            <input id="cardCount" type="number" min="3" max="6" value="4" />
+          </label>
+          <label>
+            导出倍率
+            <input id="exportScale" type="number" min="1" max="4" value="2" />
+          </label>
+        </div>
+
+        <label>
+          文案输出长度（每行约字数）
+          <input id="copyLength" type="number" min="10" max="120" value="30" />
+        </label>
+
+        <label>
+          本地服务地址
+          <input id="localServiceUrl" type="text" value="http://127.0.0.1:8787" />
+        </label>
+
+        <label>
+          账号人设
+          <textarea id="persona" rows="3" placeholder="例如：互联网运营人，擅长职场成长和效率工具，语气真诚、有共鸣"></textarea>
+        </label>
+
+        <label>
+          主题
+          <textarea id="topic" rows="2" placeholder="例如：30天打造个人知识管理系统"></textarea>
+        </label>
+
+        <label>
+          当前已选风格
+          <input id="selectedStyle" type="text" readonly value="minimalist（极简主义）" />
+        </label>
+
+        <div class="actions">
+          <button id="generateBtn">开始生成</button>
+          <button id="clearBtn" class="ghost">清空输入</button>
+        </div>
+
+        <p id="status" class="status">准备就绪</p>
+        <p class="tip">说明：先手动选择模板风格，再调用 MiniMax 生成文案；图片由本地模板导出，并可生成对应 Python 出图脚本。</p>
+      </section>
+
+      <section class="panel">
+        <h2>风格模板库（手动选择）</h2>
+        <div id="styleGallery" class="style-gallery"></div>
+      </section>
+
+      <section class="panel">
+        <h2>本次生成结果</h2>
+        <div id="resultList" class="result-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>模板渲染预览</h2>
+        <div id="templatePreview" class="template-preview"></div>
+      </section>
+
+      <section class="panel">
+        <div class="history-head">
+          <h2>Python 生成脚本（基于本次文案+选中模板）</h2>
+          <button id="copyRunCmdBtn" class="ghost">复制运行命令</button>
+        </div>
+        <div class="actions">
+          <button id="runLocalBtn">一键本地执行脚本</button>
+        </div>
+        <p id="runCmdHint" class="tip"># 生成后会显示运行命令</p>
+        <pre id="pythonScriptOutput" class="python-output"># 生成后会显示 Python 脚本</pre>
+      </section>
+
+      <section class="panel">
+        <div class="history-head">
+          <h2>历史记录（本地）</h2>
+          <button id="clearHistoryBtn" class="ghost danger">清空历史</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <template id="resultCardTpl">
+      <article class="result-card">
+        <div class="meta"></div>
+        <h3></h3>
+        <p class="subtitle"></p>
+        <p class="quote"></p>
+        <ul class="bullets"></ul>
+        <img alt="生成卡片" />
+        <div class="card-actions"></div>
+      </article>
+    </template>
+
+    <template id="historyItemTpl">
+      <article class="history-item">
+        <div class="row"></div>
+        <div class="mini-cards"></div>
+      </article>
+    </template>
+
+    <template id="styleCardTpl">
+      <article class="style-card">
+        <div class="style-head"></div>
+        <div class="style-preview"></div>
+        <button class="ghost style-select-btn">选择此风格</button>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
